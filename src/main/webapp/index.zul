@@ -1,0 +1,13 @@
+<zk>
+	<window
+		apply="com.iispl.controller.SystemController"
+	>
+	
+		<label value="Username"/>
+		<textbox id="name" placeholder="Enter Username"/>
+		<label value="Password"/>
+		<textbox id="password" type="password" placeholder="Enter Password"/>
+		<button id="submitbtn" label="Submit"/>
+
+	</window>
+</zk>
