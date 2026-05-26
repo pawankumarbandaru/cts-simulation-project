@@ -21,7 +21,7 @@ public class HibernateUtil {
                     "org.postgresql.Driver");
 
             cfg.setProperty("hibernate.connection.url",
-                    "jdbc:postgresql://localhost:5432/uitestingdb");
+                    "jdbc:postgresql://localhost:5432/ctsdb");
 
             cfg.setProperty("hibernate.connection.username",
                     "postgres");
