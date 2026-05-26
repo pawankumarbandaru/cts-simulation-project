@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?page title="CTS Portal — Checker Dashboard"
+        contentType="text/html;charset=UTF-8"?>
+
+<?style src="/style/checker-dashboard.css"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul"
+    xmlns:n="native">
+
+<window width="100%"
+        height="100%"
+        border="none"
+        apply="com.iispl.controller.CheckerController">
+
+    <div sclass="ck-shell">
+
+        <!-- TOP NAV -->
+        <div sclass="ck-topnav">
+
+            <div sclass="ck-brand">
+                <label value="🏛️" sclass="ck-brand-icon"/>
+
+                <div sclass="ck-brand-text">
+                    <label value="CTS Portal" sclass="ck-brand-name"/>
+                    <label value="NPCI Clearing System" sclass="ck-brand-sub"/>
+                </div>
+            </div>
+
+            <label value="ExpressClear ICCS — CTS Clearing Portal"
+                   sclass="ck-portal-title"/>
+
+            <div sclass="ck-nav-controls">
+
+                <div sclass="ck-nav-item">
+                    <label value="🕐" sclass="ni-icon"/>
+                    <label value="Session: AM"/>
+                </div>
+
+                <separator bar="true" orient="vertical"/>
+
+                <div sclass="ck-nav-item">
+                    <label value="🔔" sclass="ni-icon"/>
+                    <label id="lblNotificationCount" value="3" sclass="ck-nav-badge"/>
+                </div>
+
+                <separator bar="true" orient="vertical"/>
+
+                <div sclass="ck-nav-item">
+                    <label value="📅" sclass="ni-icon"/>
+                    <label id="lblDate" value="21 May 2026"/>
+                </div>
+
+                <separator bar="true" orient="vertical"/>
+
+                <!-- MVC CHANGE HERE -->
+                <button label="⎋ Logout"
+                        sclass="ck-logout-btn"
+                        onClick="controller.logout()"/>
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div sclass="ck-body-row">
+
+            <!-- SIDEBAR -->
+            <div sclass="ck-sidebar">
+
+                <button label="📊  Dashboard"
+                        sclass="ck-nav-link"
+                        onClick="controller.dashboard()"/>
+
+                <label value="Checker Menu" sclass="ck-section-label"/>
+
+                <div sclass="ck-group-header">
+                    <label value="↗ OPC"/>
+                </div>
+
+                <button label="⏳  Pending Batches"
+                        sclass="ck-sub-item active"
+                        onClick="controller.opcPendingBatches()"/>
+
+                <button label="✓  Reviewed Batches"
+                        sclass="ck-sub-item"
+                        onClick="controller.opcReviewedBatches()"/>
+
+                <div sclass="ck-group-header">
+                    <label value="↙ IPC"/>
+                </div>
+
+                <button label="📄  Checker Queue"
+                        sclass="ck-sub-item"
+                        onClick="controller.ipcCheckerQueue()"/>
+
+                <button label="✅  Reviewed Cheques"
+                        sclass="ck-sub-item"
+                        onClick="controller.ipcReviewedCheques()"/>
+
+                <div sclass="ck-group-header">
+                    <label value="📊 Reports"/>
+                </div>
+
+                <button label="↗ OPC Report"
+                        sclass="ck-sub-item"
+                        onClick="controller.report('opc')"/>
+
+                <button label="✓ IPC Report"
+                        sclass="ck-sub-item"
+                        onClick="controller.report('ipc')"/>
+
+                <!-- USER FOOTER -->
+                <div sclass="ck-user-footer">
+
+                    <div sclass="ck-avatar">
+                        <label value="P"/>
+                    </div>
+
+                    <div sclass="ck-user-info">
+                        <label value="Pawan@25" sclass="ck-user-name"/>
+                        <label value="Checker" sclass="ck-user-role"/>
+                    </div>
+
+                    <label value="⚙" sclass="ck-user-settings"/>
+
+                </div>
+
+            </div>
+
+            <!-- MAIN -->
+            <div sclass="ck-main">
+
+                <div sclass="ck-page-header">
+                    <label value="OPC — Pending Batches" sclass="ck-page-title"/>
+                    <label value="Outward Batch Verification — 21 May 2026"
+                           sclass="ck-page-subtitle"/>
+                </div>
+
+                <!-- STAT -->
+                <div sclass="ck-stat-row">
+
+                    <div sclass="ck-stat-card sc-pending">
+                        <label value="Pending Batches"/>
+                        <label id="lblPending" value="0"/>
+                    </div>
+
+                    <div sclass="ck-stat-card sc-reviewed">
+                        <label value="Reviewed Batches"/>
+                        <label id="lblReviewed" value="0"/>
+                    </div>
+
+                    <div sclass="ck-stat-card sc-returned">
+                        <label value="Returned Cheques"/>
+                        <label id="lblReturned" value="0"/>
+                    </div>
+
+                    <div sclass="ck-stat-card sc-submitted">
+                        <label value="Submitted to NPCI"/>
+                        <label id="lblSubmitted" value="0"/>
+                    </div>
+
+                </div>
+
+                <!-- QUEUE -->
+                <div sclass="ck-queue-panel">
+
+                    <div sclass="ck-queue-header">
+
+                        <label value="Pending Batch Queue"/>
+
+                        <div sclass="ck-search-box">
+
+                            <label value="🔍"/>
+
+                            <!-- MVC CHANGE -->
+                            <textbox id="txtSearch"
+                                     sclass="ck-search-input"
+                                     placeholder="Search batch ID, amount..."
+                                     onChanging="controller.search(event.value)"/>
+                        </div>
+
+                        <div sclass="ck-batch-count">
+                            <label id="lblBatchCount" value="0"/>
+                            <label value=" batches"/>
+                        </div>
+
+                    </div>
+
+                    <grid id="grdPendingBatches"
+                          sclass="ck-table"
+                          emptyMessage="No submitted batches yet.">
+
+                        <columns>
+                            <column label="Batch ID"/>
+                            <column label="Date"/>
+                            <column label="Cheques"/>
+                            <column label="Total Amount"/>
+                            <column label="Status"/>
+                            <column label="Actions"/>
+                        </columns>
+
+                        <rows id="rowsPendingBatches"/>
+                    </grid>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</window>
+</zk>

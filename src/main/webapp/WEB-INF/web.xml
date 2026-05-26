@@ -31,10 +31,14 @@
         <servlet-name>auEngine</servlet-name>
         <url-pattern>/zkau/*</url-pattern>
     </servlet-mapping>
+    
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
 
     <!-- Welcome file -->
     <welcome-file-list>
-        <welcome-file>index.zul</welcome-file>
+        <welcome-file>login.zul</welcome-file>
     </welcome-file-list>
 
 </web-app>
