@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    <window title="Access Denied"
+            border="normal"
+            width="400px"
+            position="center">
+
+        <vlayout spacing="15px">
+
+            <label value="You do not have permission to access this page."
+                   style="color:red;font-weight:bold;" />
+
+            <button label="Back to Login"
+                    href="/login.zul"/>
+
+        </vlayout>
+
+    </window>
+
+</zk>

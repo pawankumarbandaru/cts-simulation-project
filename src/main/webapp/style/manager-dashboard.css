@@ -1,0 +1,775 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   GLOBAL RESET
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+.z-body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+}
+
+/* Remove default ZK styles */
+.z-window,
+.z-window-content,
+.z-groupbox,
+.z-groupbox-content,
+.z-caption,
+.z-listbox,
+.z-listcell,
+.z-listheader,
+.z-listitem,
+.z-button,
+.z-label,
+.z-a,
+.z-separator {
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: none;
+}
+
+/* ============================================================
+   ROOT WINDOW
+   ============================================================ */
+
+.z-window {
+    border: none !important;
+    background: transparent !important;
+}
+
+.z-window-content {
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: hidden !important;
+}
+
+/* ============================================================
+   MAIN SHELL
+   ============================================================ */
+
+.mg-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ============================================================
+   TOP NAVBAR
+   ============================================================ */
+
+.mg-topnav {
+    height: 52px;
+    background: #1a3fa8;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-right: 20px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+/* Brand */
+
+.mg-brand {
+    height: 100%;
+    min-width: 185px;
+
+    padding: 0 18px;
+
+    background: #1530a0;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mg-brand-icon {
+    font-size: 22px;
+}
+
+.mg-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.mg-brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.mg-brand-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.65);
+}
+
+/* Title */
+
+.mg-portal-title {
+    flex: 1;
+
+    padding-left: 20px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Right controls */
+
+.mg-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mg-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: rgba(255,255,255,0.88);
+    font-size: 12.5px;
+}
+
+.ni-icon {
+    font-size: 14px;
+}
+
+.mg-nav-badge {
+    background: #f59e0b;
+    color: #ffffff;
+
+    min-width: 18px;
+
+    padding: 1px 6px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mg-nav-divider {
+    background: rgba(255,255,255,0.18);
+}
+
+.mg-nav-divider.z-separator-vertical {
+    width: 1px;
+    height: 18px;
+}
+
+/* Logout */
+
+.mg-logout-btn.z-button {
+    background: transparent !important;
+    border: none !important;
+    color: #fca5a5 !important;
+
+    font-size: 12.5px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    padding: 0 !important;
+}
+
+.mg-logout-btn.z-button:hover {
+    color: #ffffff !important;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+
+.mg-body-row {
+    flex: 1;
+
+    display: flex;
+
+    overflow: hidden;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.mg-sidebar {
+    width: 185px;
+    min-width: 185px;
+
+    background: #1e2235;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar */
+
+.mg-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.mg-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+}
+
+/* ============================================================
+   NAV LINKS
+   ============================================================ */
+
+.mg-nav-link.z-button,
+.mg-sub-item.z-button {
+    width: 100%;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+
+    text-align: left;
+
+    display: flex;
+    align-items: center;
+
+    cursor: pointer;
+
+    transition: all 0.15s ease;
+}
+
+/* Main nav */
+
+.mg-nav-link.z-button {
+    padding: 11px 16px !important;
+
+    color: rgba(255,255,255,0.72) !important;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    border-left: 3px solid transparent !important;
+}
+
+.mg-nav-link.z-button:hover {
+    background: rgba(255,255,255,0.06) !important;
+    color: #ffffff !important;
+}
+
+.mg-nav-link.active {
+    background: rgba(37,99,235,0.18) !important;
+    color: #60a5fa !important;
+
+    border-left-color: #2563eb !important;
+
+    font-weight: 600;
+}
+
+/* Sub items */
+
+.mg-sub-item.z-button {
+    padding: 8px 14px 8px 28px !important;
+
+    color: rgba(255,255,255,0.62) !important;
+
+    font-size: 12.5px;
+
+    border-left: 3px solid transparent !important;
+}
+
+.mg-sub-item.z-button:hover {
+    background: rgba(255,255,255,0.05) !important;
+    color: #ffffff !important;
+}
+
+/* ============================================================
+   GROUP HEADER
+   ============================================================ */
+
+.mg-group-header {
+    padding: 10px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: rgba(255,255,255,0.80);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gh-caret {
+    font-size: 10px;
+    color: rgba(255,255,255,0.40);
+}
+
+/* ============================================================
+   SECTION LABEL
+   ============================================================ */
+
+.mg-section-label {
+    padding: 12px 16px 4px;
+
+    color: rgba(255,255,255,0.35);
+
+    font-size: 9.5px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   ESCALATION BADGE ITEM
+   ============================================================ */
+
+.mg-nav-badge-item {
+    padding: 8px 14px 8px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nb-left {
+    flex: 1;
+}
+
+.nb-count {
+    background: #ef4444;
+    color: #ffffff;
+
+    min-width: 18px;
+
+    padding: 2px 6px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ============================================================
+   USER FOOTER
+   ============================================================ */
+
+.mg-sidebar-spacer {
+    flex: 1;
+}
+
+.mg-user-footer {
+    padding: 14px 16px;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mg-avatar {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: #7c3aed;
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mg-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.mg-user-name {
+    color: #ffffff;
+
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.mg-user-role {
+    color: #a78bfa;
+
+    font-size: 11px;
+}
+
+.mg-user-settings {
+    margin-left: auto;
+
+    color: rgba(255,255,255,0.4);
+
+    cursor: pointer;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+
+.mg-main {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 24px 28px 40px;
+
+    background: #f0f2f5;
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+
+.mg-page-header {
+    margin-bottom: 20px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.mg-page-title {
+    font-size: 21px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.mg-page-subtitle {
+    margin-top: 4px;
+
+    font-size: 12px;
+
+    color: #6b7280;
+}
+
+/* Actions */
+
+.mg-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mg-escalated-pill {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+
+    border-radius: 20px;
+
+    padding: 5px 12px;
+
+    color: #c2410c;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Buttons */
+
+.mg-btn-review.z-button,
+.mg-btn-response.z-button,
+.mg-btn-alert-review.z-button {
+    border-radius: 7px !important;
+
+    font-size: 12.5px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Review */
+
+.mg-btn-review.z-button,
+.mg-btn-alert-review.z-button {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+
+    border: none !important;
+}
+
+.mg-btn-review.z-button:hover,
+.mg-btn-alert-review.z-button:hover {
+    background: #6d28d9 !important;
+}
+
+/* Response */
+
+.mg-btn-response.z-button {
+    background: #ffffff !important;
+    color: #374151 !important;
+
+    border: 1px solid #d1d5db !important;
+}
+
+.mg-btn-response.z-button:hover {
+    border-color: #7c3aed !important;
+    color: #7c3aed !important;
+}
+
+/* ============================================================
+   STAT CARDS
+   ============================================================ */
+
+.mg-stat-row {
+    width: 100%;
+
+    margin-bottom: 22px;
+
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 14px;
+}
+
+.mg-stat-card {
+    background: #ffffff;
+
+    border-radius: 10px;
+
+    padding: 18px 20px 16px;
+
+    border-top: 3px solid transparent;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.sc-total     { border-top-color: #3b82f6; }
+.sc-approved  { border-top-color: #22c55e; }
+.sc-returned  { border-top-color: #ef4444; }
+.sc-escalated { border-top-color: #f59e0b; }
+.sc-exception { border-top-color: #f97316; }
+
+.mg-stat-label {
+    color: #6b7280;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.mg-stat-value {
+    margin-top: 6px;
+
+    color: #111827;
+
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.mg-stat-desc {
+    margin-top: 4px;
+
+    color: #9ca3af;
+
+    font-size: 11px;
+}
+
+/* ============================================================
+   GROUPBOX PANELS
+   ============================================================ */
+
+.mg-panel.z-groupbox {
+    margin-bottom: 20px !important;
+
+    border: none !important;
+    border-radius: 10px !important;
+
+    background: #ffffff !important;
+
+    overflow: hidden;
+
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.mg-panel .z-groupbox-header {
+    padding: 14px 20px !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #f3f4f6 !important;
+
+    color: #111827 !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.mg-panel .z-groupbox-content {
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* ============================================================
+   LISTBOX TABLE
+   ============================================================ */
+
+.mg-table.z-listbox {
+    border: none !important;
+}
+
+.mg-table .z-listhead {
+    background: #f9fafb;
+}
+
+.mg-table .z-listheader {
+    background: #f9fafb !important;
+
+    border: none !important;
+    border-bottom: 1px solid #f3f4f6 !important;
+
+    padding: 10px 18px !important;
+
+    color: #6b7280 !important;
+
+    font-size: 10px !important;
+    font-weight: 700 !important;
+
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.mg-table .z-listcell {
+    border: none !important;
+    border-bottom: 1px solid #f9fafb !important;
+
+    padding: 13px 18px !important;
+
+    font-size: 13px;
+    color: #374151;
+}
+
+.mg-table .z-listitem:hover > .z-listcell {
+    background: #fafafa !important;
+}
+
+/* Batch link */
+
+.mg-batch-link {
+    color: #1a56db !important;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.mg-batch-link:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+
+.mg-alert-row {
+    padding: 12px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #f9fafb;
+}
+
+.mg-alert-row:last-child {
+    border-bottom: none;
+}
+
+.alert-red {
+    background: #fff5f5;
+    color: #991b1b;
+}
+
+.alert-orange {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.alert-blue {
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.alert-green {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.mg-alert-text {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media screen and (max-width: 1280px) {
+
+    .mg-stat-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    .mg-sidebar {
+        width: 70px;
+        min-width: 70px;
+    }
+
+    .mg-portal-title {
+        display: none;
+    }
+
+    .mg-stat-row {
+        grid-template-columns: 1fr;
+    }
+
+}

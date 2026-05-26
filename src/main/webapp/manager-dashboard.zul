@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?page title="CTS Portal — Manager Dashboard"
+        contentType="text/html;charset=UTF-8"?>
+
+<?style src="/style/manager-dashboard.css"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+<window width="100%"
+        height="100%"
+        border="none"
+        apply="com.iispl.controller.ManagerController">
+
+    <div sclass="mg-shell">
+
+        <!-- ================= TOP NAVBAR ================= -->
+
+        <div sclass="mg-topnav">
+
+            <div sclass="mg-brand">
+                <label value="🏛️" sclass="mg-brand-icon"/>
+
+                <div sclass="mg-brand-text">
+                    <label value="CTS Portal" sclass="mg-brand-name"/>
+                    <label value="NPCI Clearing System" sclass="mg-brand-sub"/>
+                </div>
+            </div>
+
+            <label value="ExpressClear ICCS — CTS Clearing Portal"
+                   sclass="mg-portal-title"/>
+
+            <div sclass="mg-nav-controls">
+
+                <div class="mg-nav-item">
+                    <label value="🕐"/>
+                    <label id="lblSession"/>
+                </div>
+
+                <separator bar="true" orient="vertical"/>
+
+                <div class="mg-nav-item">
+                    <label value="🔔"/>
+                    <label id="lblNotificationCount" sclass="mg-nav-badge"/>
+                </div>
+
+                <separator bar="true" orient="vertical"/>
+
+                <div class="mg-nav-item">
+                    <label value="📅"/>
+                    <label id="lblDate"/>
+                </div>
+
+                <separator bar="true" orient="vertical"/>
+
+                <!-- MVC -->
+                <button label="⎋ Logout"
+                        sclass="mg-logout-btn"
+                        onClick="controller.logout()"/>
+
+            </div>
+        </div>
+
+        <!-- ================= BODY ================= -->
+
+        <div sclass="mg-body-row">
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <div sclass="mg-sidebar">
+
+                <button label="📊 Dashboard"
+                        sclass="mg-nav-link active"
+                        onClick="controller.dashboard()"/>
+
+                <div sclass="mg-group-header">
+                    <label value="↗ Outward Process"/>
+                </div>
+
+                <button label="＋ Create Batch"
+                        sclass="mg-sub-item"
+                        onClick="controller.createBatch()"/>
+
+                <button label="≡ My Batches"
+                        sclass="mg-sub-item"
+                        onClick="controller.myBatches()"/>
+
+                <div sclass="mg-group-header">
+                    <label value="↙ Inward Process"/>
+                </div>
+
+                <button label="📤 Upload Files"
+                        sclass="mg-sub-item"
+                        onClick="controller.uploadFiles()"/>
+
+                <button label="🔍 OCR Service"
+                        sclass="mg-sub-item"
+                        onClick="controller.ocrService()"/>
+
+                <button label="✓ CBS Validation"
+                        sclass="mg-sub-item"
+                        onClick="controller.cbsValidation()"/>
+
+                <button label="⚡ Response Gen"
+                        sclass="mg-sub-item"
+                        onClick="controller.responseGen()"/>
+
+                <!-- REPORTS -->
+                <div sclass="mg-group-header">
+                    <label value="📊 Reports"/>
+                </div>
+
+                <button label="📄 Batch Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('batchReport')"/>
+
+                <button label="✕ Rejected Cheques"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('rejectedCheques')"/>
+
+                <button label="📄 Inward Cheques File Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('inwardCheques')"/>
+
+                <button label="📄 CXF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('cxf')"/>
+
+                <button label="📄 CIBF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('cibf')"/>
+
+                <button label="📄 REF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('ref')"/>
+
+                <button label="📄 RRF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('rrf')"/>
+
+                <button label="🔶 BRF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('brf')"/>
+
+                <button label="🔶 PXF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('pxf')"/>
+
+                <button label="🔶 PIBF Report"
+                        sclass="mg-sub-item"
+                        onClick="controller.report('pibf')"/>
+
+                <!-- STANDALONE -->
+                <button label="👥 Operators List"
+                        sclass="mg-nav-link"
+                        onClick="controller.operatorsList()"/>
+
+                <button label="🕐 Session Management"
+                        sclass="mg-nav-link"
+                        onClick="controller.sessionManagement()"/>
+
+                <button label="🚨 Escalation Queue"
+                        sclass="mg-nav-link"
+                        onClick="controller.escalationQueue()"/>
+
+                <button label="📋 Audit Logs"
+                        sclass="mg-nav-link"
+                        onClick="controller.auditLogs()"/>
+
+                <button label="⚙ Settings"
+                        sclass="mg-nav-link"
+                        onClick="controller.settings()"/>
+
+                <!-- FOOTER -->
+                <div sclass="mg-user-footer">
+
+                    <label id="lblUserInitial" sclass="mg-avatar"/>
+
+                    <div class="mg-user-info">
+                        <label id="lblUsername" sclass="mg-user-name"/>
+                        <label id="lblRole" sclass="mg-user-role"/>
+                    </div>
+
+                    <label value="⚙" sclass="mg-user-settings"/>
+
+                </div>
+
+            </div>
+
+            <!-- ================= MAIN ================= -->
+
+            <div sclass="mg-main">
+
+                <div class="mg-page-header">
+
+                    <div>
+                        <label value="Manager Dashboard"
+                               sclass="mg-page-title"/>
+
+                        <label id="lblSubtitle"
+                               sclass="mg-page-subtitle"/>
+                    </div>
+
+                    <div class="mg-header-actions">
+
+                        <div class="mg-escalated-pill">
+                            <label id="lblEscalatedCount"/>
+                            <label value=" escalated"/>
+                        </div>
+
+                        <button label="Review Escalated →"
+                                sclass="mg-btn-review"
+                                onClick="controller.reviewEscalated()"/>
+
+                        <button label="▶ Response Gen"
+                                sclass="mg-btn-response"
+                                onClick="controller.responseGen()"/>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= STATS ================= -->
+
+                <hlayout sclass="mg-stat-row">
+
+                    <div class="mg-stat-card sc-total">
+                        <label value="Total Cheques"/>
+                        <label id="lblTotalCheques" sclass="mg-stat-value"/>
+                    </div>
+
+                    <div class="mg-stat-card sc-approved">
+                        <label value="Approved"/>
+                        <label id="lblApproved" sclass="mg-stat-value"/>
+                    </div>
+
+                    <div class="mg-stat-card sc-returned">
+                        <label value="Returned"/>
+                        <label id="lblReturned" sclass="mg-stat-value"/>
+                    </div>
+
+                    <div class="mg-stat-card sc-escalated">
+                        <label value="Escalated"/>
+                        <label id="lblEscalated" sclass="mg-stat-value"/>
+                    </div>
+
+                    <div class="mg-stat-card sc-exception">
+                        <label value="Exceptions"/>
+                        <label id="lblExceptions" sclass="mg-stat-value"/>
+                    </div>
+
+                </hlayout>
+
+                <!-- ================= TABLE ================= -->
+
+                <groupbox mold="3d" sclass="mg-panel">
+
+                    <caption label="🗂 Batch Monitoring"/>
+
+                    <listbox id="lstBatches" sclass="mg-table">
+
+                        <listhead>
+                            <listheader label="Batch ID"/>
+                            <listheader label="Total"/>
+                            <listheader label="Approved"/>
+                            <listheader label="Returned"/>
+                            <listheader label="Escalated"/>
+                            <listheader label="Status"/>
+                            <listheader label="Progress"/>
+                        </listhead>
+
+                    </listbox>
+
+                </groupbox>
+
+                <!-- ================= ALERTS ================= -->
+
+                <groupbox mold="3d" sclass="mg-panel">
+
+                    <caption label="⚠ Alerts"/>
+
+                    <vlayout spacing="10px">
+
+                        <div class="mg-alert-row alert-red">
+                            <label id="lblEscalatedAlert"/>
+                            <button label="Review →"
+                                    onClick="controller.reviewEscalated()"/>
+                        </div>
+
+                        <div class="mg-alert-row alert-orange">
+                            <label id="lblExceptionAlert"/>
+                        </div>
+
+                        <div class="mg-alert-row alert-blue">
+                            <label id="lblBatchAlert"/>
+                        </div>
+
+                        <div class="mg-alert-row alert-green">
+                            <label id="lblApprovedAlert"/>
+                        </div>
+
+                    </vlayout>
+
+                </groupbox>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</window>
+
+</zk>

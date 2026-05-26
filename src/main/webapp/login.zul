@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?page title="CTS System - Secure Login"
+contentType="text/html;charset=UTF-8"?>
+
+<?style src="/style/login.css"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    <window border="none"
+            width="100%"
+            height="100%"
+            contentStyle="padding:0;"
+            apply="com.iispl.controller.LoginController">
+
+        <hlayout sclass="cts-wrapper" width="100%" height="100%">
+
+            <!-- LEFT PANEL -->
+            <vlayout sclass="cts-left"
+                     hflex="1"
+                     vflex="1">
+
+                <vlayout sclass="cts-branding">
+
+                    <label value="🏦"
+                           sclass="cts-bank-icon"/>
+
+                    <label value="CTS System"
+                           sclass="cts-title"/>
+
+                    <label value="NPCI Cheque Truncation System"
+                           sclass="cts-subtitle"/>
+
+                    <vlayout sclass="cts-info-card">
+
+                        <label value="ExpressClear ICCS"
+                               sclass="cts-info-card-name"/>
+
+                        <label value="Inward &amp; Outward Clearing System"
+                               sclass="cts-info-card-desc"/>
+
+                        <label value="Powered by NPCI · CTS-2010 Compliant"
+                               sclass="cts-info-card-badge"/>
+
+                    </vlayout>
+
+                </vlayout>
+
+            </vlayout>
+
+            <!-- RIGHT PANEL -->
+            <vlayout sclass="cts-right"
+                     hflex="1"
+                     vflex="1">
+
+                <vlayout sclass="cts-card">
+
+                    <!-- Header -->
+                    <vlayout sclass="cts-card-header">
+
+                        <label value="🏛️"
+                               sclass="cts-card-logo"/>
+
+                        <label value="Secure Login"
+                               sclass="cts-card-title"/>
+
+                        <label value="CTS Clearing Operations Portal"
+                               sclass="cts-card-tagline"/>
+
+                    </vlayout>
+
+                    <!-- Username -->
+                    <vlayout sclass="cts-field">
+
+                        <label value="Username"
+                               sclass="cts-label"/>
+
+                        <textbox id="txtUsername"
+                                 sclass="cts-input"
+                                 mold="rounded"
+                                 placeholder="Enter your User ID"
+                                 maxlength="50"
+                                 width="100%"/>
+
+                    </vlayout>
+
+                    <!-- Password -->
+                    <vlayout sclass="cts-field">
+
+                        <label value="Password"
+                               sclass="cts-label"/>
+
+                        <textbox id="txtPassword"
+                                 type="password"
+                                 sclass="cts-input"
+                                 mold="rounded"
+                                 placeholder="••••••••••"
+                                 maxlength="50"
+                                 width="100%"/>
+
+                    </vlayout>
+
+                    <!-- Login Button -->
+                    <button id="btnLogin"
+                            label="🔐 Login to CTS Portal"
+                            sclass="cts-btn"/>
+
+                    <!-- Notice -->
+                    <label value="⚠️ Session expires after 30 minutes of inactivity."
+                           sclass="cts-notice"/>
+
+                </vlayout>
+
+            </vlayout>
+
+        </hlayout>
+
+    </window>
+
+</zk>

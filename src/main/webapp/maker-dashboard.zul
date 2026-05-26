@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?page title="CTS Portal — Operator Dashboard"
+        contentType="text/html;charset=UTF-8"?>
+
+<?style src="/style/maker-dashboard.css"?>
+
+<zk xmlns="http://www.zkoss.org/2005/zul">
+
+    <window width="100%"
+            height="100%"
+            border="none"
+            apply="com.iispl.controller.MakerController">
+
+        <!-- MAIN SHELL -->
+        <vlayout sclass="dashboard-shell"
+                 width="100%"
+                 height="100%"
+                 spacing="0">
+
+            <!-- ===================================================== -->
+            <!-- TOP NAVBAR -->
+            <!-- ===================================================== -->
+            <hlayout sclass="topnav"
+                     width="100%"
+                     valign="middle">
+
+                <!-- Brand -->
+                <hlayout sclass="topnav-brand"
+                         valign="middle">
+
+                    <label value="🏛️"
+                           sclass="topnav-brand-icon"/>
+
+                    <vlayout sclass="topnav-brand-text"
+                             spacing="0">
+
+                        <label value="CTS Portal"
+                               sclass="topnav-brand-name"/>
+
+                        <label value="NPCI Clearing System"
+                               sclass="topnav-brand-sub"/>
+
+                    </vlayout>
+
+                </hlayout>
+
+                <space hflex="1"/>
+
+                <!-- Portal Title -->
+                <label value="ExpressClear ICCS — CTS Clearing Portal"
+                       sclass="topnav-title"/>
+
+                <space hflex="1"/>
+
+                <!-- Right Controls -->
+                <hlayout sclass="topnav-controls"
+                         valign="middle">
+
+                    <!-- Session -->
+                    <hlayout sclass="topnav-item"
+                             valign="middle">
+
+                        <label value="🕐"
+                               sclass="icon"/>
+
+                        <label value="Session: AM"/>
+
+                    </hlayout>
+
+                    <separator orient="vertical"
+                               sclass="topnav-divider"/>
+
+                    <!-- Notifications -->
+                    <hlayout sclass="topnav-item"
+                             valign="middle">
+
+                        <label value="🔔"
+                               sclass="icon"/>
+
+                        <label value="3"
+                               sclass="badge"/>
+
+                    </hlayout>
+
+                    <separator orient="vertical"
+                               sclass="topnav-divider"/>
+
+                    <!-- Date -->
+                    <hlayout sclass="topnav-item"
+                             valign="middle">
+
+                        <label value="📅"
+                               sclass="icon"/>
+
+                        <label id="lblNavDate"
+                               value="21 May 2026"/>
+
+                    </hlayout>
+
+                    <separator orient="vertical"
+                               sclass="topnav-divider"/>
+
+                    <!-- Logout -->
+                    <button id="btnLogout"
+                            label="⎋ Logout"
+                            sclass="topnav-logout"/>
+
+                </hlayout>
+
+            </hlayout>
+
+            <!-- ===================================================== -->
+            <!-- BODY -->
+            <!-- ===================================================== -->
+            <hlayout sclass="body-row"
+                     width="100%">
+
+                <!-- ================================================= -->
+                <!-- SIDEBAR -->
+                <!-- ================================================= -->
+                <vlayout sclass="sidebar"
+                         spacing="0">
+
+                    <!-- Dashboard -->
+                    <hlayout sclass="sidebar-item active"
+                             valign="middle">
+
+                        <label value="📊"
+                               sclass="s-icon"/>
+
+                        <label value="Dashboard"/>
+
+                    </hlayout>
+
+                    <!-- OUTWARD GROUP -->
+					<vlayout sclass="sidebar-section">
+					
+					    <!-- HEADER -->
+					    <hlayout id="outwardHeader"
+					             sclass="sidebar-group"
+					             valign="middle">
+					
+					        <label value="↗ Outward"/>
+					
+					        <space hflex="1"/>
+					
+					        <label value="▼"
+					               sclass="caret"/>
+					
+					    </hlayout>
+					
+					    <!-- SUB MENU -->
+					    <vlayout id="outwardMenu"
+					             sclass="sidebar-submenu">
+					
+					        <!-- Create Batch -->
+					        <hlayout id="btnCreateBatchSidebar"
+					                 sclass="sidebar-item"
+					                 valign="middle">
+					
+					            <label value="＋"
+					                   sclass="s-icon"/>
+					
+					            <label value="Create Batch"/>
+					
+					        </hlayout>
+					
+					        <!-- My Batches -->
+					        <hlayout id="btnMyBatches"
+					                 sclass="sidebar-item"
+					                 valign="middle">
+					
+					            <label value="≡"
+					                   sclass="s-icon"/>
+					
+					            <label value="My Batches"/>
+					
+					        </hlayout>
+					
+					    </vlayout>
+					
+					</vlayout>
+
+                    <!-- INWARD GROUP -->
+					<vlayout sclass="sidebar-section">
+					
+					    <!-- HEADER -->
+					    <hlayout id="inwardHeader"
+					             sclass="sidebar-group"
+					             valign="middle"
+					             width="100%">
+					
+					        <!-- LEFT ICON -->
+					        <label value="↙"
+					               sclass="sidebar-arrow"/>
+					
+					        <!-- TITLE -->
+					        <label value="Inward"
+					               sclass="sidebar-title"/>
+					
+					        <space hflex="1"/>
+					
+					        <!-- CARET -->
+					        <label value="▼"
+					               sclass="caret"/>
+					
+					    </hlayout>
+					
+					    <!-- SUB MENU -->
+					    <vlayout id="inwardMenu"
+					             sclass="sidebar-submenu">
+					
+					        <!-- Upload Files -->
+					        <hlayout id="btnUploadFiles"
+					                 sclass="sidebar-item"
+					                 valign="middle">
+					
+					            <label value="⬆"
+					                   sclass="s-icon"/>
+					
+					            <label value="Upload Files"/>
+					
+					        </hlayout>
+					
+					        <!-- OCR Service -->
+					        <hlayout id="btnOCRService"
+					                 sclass="sidebar-item"
+					                 valign="middle">
+					
+					            <label value="🔍"
+					                   sclass="s-icon"/>
+					
+					            <label value="OCR Service"/>
+					
+					        </hlayout>
+					
+					        <!-- CBS Validation -->
+					        <hlayout id="btnCBSValidation"
+					                 sclass="sidebar-item"
+					                 valign="middle">
+					
+					            <label value="⌘"
+					                   sclass="s-icon"/>
+					
+					            <label value="CBS Validation"/>
+					
+					        </hlayout>
+					
+					        <!-- Response Gen -->
+					        <hlayout id="btnResponseGen"
+					                 sclass="sidebar-item"
+					                 valign="middle">
+					
+					            <label value="⚡"
+					                   sclass="s-icon"/>
+					
+					            <label value="Response Gen"/>
+					
+					        </hlayout>
+					
+					    </vlayout>
+					
+					</vlayout>
+
+                    <!-- REPORTS -->
+                    <hlayout sclass="sidebar-group"
+                             valign="middle">
+
+                        <label value="📊 Reports"/>
+
+                        <space hflex="1"/>
+
+                        <label value="▼"
+                               sclass="caret"/>
+
+                    </hlayout>
+
+                    <!-- Outward Reports -->
+                    <label value="Outward Reports"
+                           sclass="sidebar-heading"/>
+
+                    <hlayout id="btnBatchReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="📄"
+                               sclass="s-icon"/>
+
+                        <label value="Batch Report"/>
+
+                    </hlayout>
+
+                    <hlayout id="btnRejectedReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="✕"
+                               sclass="s-icon"/>
+
+                        <label value="Rejected Cheques"/>
+
+                    </hlayout>
+
+                    <!-- Inward Reports -->
+                    <label value="Inward Reports"
+                           sclass="sidebar-heading"/>
+
+                    <hlayout id="btnInwardChequeReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="📄"
+                               sclass="s-icon"/>
+
+                        <label value="Inward Cheques File Report"/>
+
+                    </hlayout>
+
+                    <!-- NPCI -->
+                    <label value="Acknowledgement From NPCI"
+                           sclass="sidebar-heading"/>
+
+                    <hlayout id="btnCxfReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="📄"
+                               sclass="s-icon"/>
+
+                        <label value="CXF Report"/>
+
+                    </hlayout>
+
+                    <hlayout id="btnCibfReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="📄"
+                               sclass="s-icon"/>
+
+                        <label value="CIBF Report"/>
+
+                    </hlayout>
+
+                    <hlayout id="btnRefReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="📄"
+                               sclass="s-icon"/>
+
+                        <label value="REF Report"/>
+
+                    </hlayout>
+
+                    <hlayout id="btnRrfReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="📄"
+                               sclass="s-icon"/>
+
+                        <label value="RRF Report"/>
+
+                    </hlayout>
+
+                    <!-- TO NPCI -->
+                    <label value="To NPCI"
+                           sclass="sidebar-heading"/>
+
+                    <hlayout id="btnBrfReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="🔶"
+                               sclass="s-icon"/>
+
+                        <label value="BRF Report"/>
+
+                    </hlayout>
+
+                    <hlayout id="btnPxfReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="🔶"
+                               sclass="s-icon"/>
+
+                        <label value="PXF Report"/>
+
+                    </hlayout>
+
+                    <hlayout id="btnPibfReport"
+                             sclass="sidebar-item"
+                             valign="middle">
+
+                        <label value="🔶"
+                               sclass="s-icon"/>
+
+                        <label value="PIBF Report"/>
+
+                    </hlayout>
+
+                    <!-- Spacer -->
+                    <div vflex="1"/>
+
+                    <!-- User -->
+                    <hlayout sclass="sidebar-user"
+                             valign="middle">
+
+                        <label value="P"
+                               sclass="sidebar-avatar"/>
+
+                        <vlayout sclass="sidebar-user-info"
+                                 spacing="0">
+
+                            <label value="Pawan@25"
+                                   sclass="sidebar-user-name"/>
+
+                            <label value="Maker"
+                                   sclass="sidebar-user-role"/>
+
+                        </vlayout>
+
+                        <space hflex="1"/>
+
+                        <label value="⚙"
+                               sclass="sidebar-user-settings"/>
+
+                    </hlayout>
+
+                </vlayout>
+
+                <!-- ================================================= -->
+                <!-- MAIN CONTENT -->
+                <!-- ================================================= -->
+                <vlayout sclass="main-content"
+                         hflex="1"
+                         spacing="20px">
+
+                    <!-- Header -->
+                    <hlayout sclass="page-header"
+                             width="100%"
+                             valign="middle">
+
+                        <vlayout sclass="page-header-left"
+                                 spacing="4px">
+
+                            <label value="Operator Dashboard"
+                                   sclass="page-title"/>
+
+                            <label value="Outward Clearing — Session: AM | 21 May 2026"
+                                   sclass="page-subtitle"/>
+
+                        </vlayout>
+
+                        <space hflex="1"/>
+
+                        <button id="btnCreateBatch"
+                                label="+ Create Batch"
+                                sclass="btn-create-batch"/>
+
+                    </hlayout>
+
+                    <!-- Stats -->
+                    <hlayout sclass="stat-cards-row"
+                             width="100%">
+
+                        <vlayout sclass="stat-card pending">
+
+                            <label value="Pending Batches"
+                                   sclass="stat-card-label"/>
+
+                            <label id="lblPending"
+                                   value="0"
+                                   sclass="stat-card-value"/>
+
+                            <label value="Pending submission"
+                                   sclass="stat-card-desc"/>
+
+                        </vlayout>
+
+                        <vlayout sclass="stat-card submitted">
+
+                            <label value="Submitted Batches"
+                                   sclass="stat-card-label"/>
+
+                            <label id="lblSubmitted"
+                                   value="0"
+                                   sclass="stat-card-value"/>
+
+                            <label value="Awaiting checker"
+                                   sclass="stat-card-desc"/>
+
+                        </vlayout>
+
+                        <vlayout sclass="stat-card returned">
+
+                            <label value="Returned Batches"
+                                   sclass="stat-card-label"/>
+
+                            <label id="lblReturned"
+                                   value="0"
+                                   sclass="stat-card-value"/>
+
+                            <label value="Needs correction"
+                                   sclass="stat-card-desc"/>
+
+                        </vlayout>
+
+                        <vlayout sclass="stat-card total">
+
+                            <label value="Total Amount"
+                                   sclass="stat-card-label"/>
+
+                            <hlayout valign="middle">
+
+                                <label value="₹"
+                                       sclass="stat-card-value"/>
+
+                                <label id="lblTotalAmount"
+                                       value="0"
+                                       sclass="stat-card-value"/>
+
+                            </hlayout>
+
+                            <label value="Today's clearing"
+                                   sclass="stat-card-desc"/>
+
+                        </vlayout>
+
+                    </hlayout>
+
+                    <!-- Batches -->
+                    <vlayout sclass="batches-panel"
+                             width="100%"
+                             spacing="0">
+
+                        <!-- Panel Header -->
+                        <hlayout sclass="batches-panel-header"
+                                 width="100%"
+                                 valign="middle">
+
+                            <label value="My Batches"
+                                   sclass="batches-panel-title"/>
+
+                            <space hflex="1"/>
+
+                            <button id="btnNewBatch"
+                                    label="+ New Batch"
+                                    sclass="btn-new-batch"/>
+
+                        </hlayout>
+
+                        <!-- Grid -->
+                        <grid sclass="batches-table"
+                              width="100%"
+                              mold="paging"
+                              pageSize="10">
+
+                            <columns>
+                                <column label="Batch ID"/>
+                                <column label="Cheque Count"/>
+                                <column label="Total Amount"/>
+                                <column label="Created Date"/>
+                                <column label="Status"/>
+                                <column label="Actions"/>
+                            </columns>
+
+                            <rows id="tbodyBatches">
+
+                                <row>
+                                    <label value="No batches yet. Click + Create Batch to start."
+                                           sclass="batches-empty"/>
+                                </row>
+
+                            </rows>
+
+                        </grid>
+
+                    </vlayout>
+
+                </vlayout>
+
+            </hlayout>
+
+        </vlayout>
+
+    </window>
+
+</zk>
